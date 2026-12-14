@@ -54,3 +54,9 @@ jobs:
             ${{ github.repository }}:${{ steps.alpine.outputs.minor }}
             ${{ github.repository }}:${{ steps.alpine.outputs.full }}
             ${{ github.repository }}:${{ steps.date.outputs.date }}
+
+      - name: Log nginx version
+        run: |
+          v=$(docker run --rm --entrypoint nginx "${{ github.repository }}:${{ steps.alpine.outputs.full }}" -v 2>&1)
+          echo "$v"
+          echo "::notice title=nginx version::$v"
